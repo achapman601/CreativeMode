@@ -4,6 +4,7 @@ using eots.bepinex.mod.creative.Managers;
 using eots.bepinex.mod.creative.Managers.Characters;
 using HarmonyLib;
 using SSSGame;
+using SSSGame.Combat;
 using SSSGame.UI;
 using UnityEngine;
 
@@ -30,11 +31,33 @@ namespace eots.bepinex.mod.creative.Patches
 
             GameObjectFactory.SetActiveRecursively(runeBase.gameObject, true);
 
-
-
-
-
-
         }
+
+        [HarmonyPostfix]
+        [HarmonyPatch(nameof(Character.TakeDamage))]
+        public static void TakeDamagePostfix(Character __instance, DamageData damage, object __state)
+        {
+            Plugin.Log.LogInfo($"Damage.baseDamage       : {damage.baseDamage}");
+            Plugin.Log.LogInfo($"Damage.damageMultiplier : {damage.damageMultiplier}");
+            Plugin.Log.LogInfo($"Damage.damageFlags      : {damage.damageFlags}");
+            CharacterSurvivalHelper.RefillAll();
+        }
+
+            [HarmonyPrefix]
+        [HarmonyPatch(nameof(Character.DrainStamina))]
+        public static bool DrainStaminaPrefix(Character __instance, ref float value, DrainStaminaUsage usage)
+        {
+            if (__instance.IsPlayer())
+            {
+                value *= 0;
+            }
+            else if (__instance.Faction == Faction.Vikings)
+            {
+                value *= 0;
+            }
+            return true;
+        }
+
+    
     }
 }

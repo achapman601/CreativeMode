@@ -3,6 +3,7 @@ using eots.bepinex.mod.creative.Core;
 using eots.bepinex.mod.creative.Helpers;
 using eots.bepinex.mod.creative.Managers.Characters;
 using eots.bepinex.mod.Managers.StatusEffects;
+using Invector.vCharacterController;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -18,21 +19,36 @@ namespace eots.bepinex.mod.creative.Managers.Inputs
         {
             if (Input.GetKeyDown(KeyCode.F6))
             {
-                StructureHelpers.LogStorageDetailsOfClosestStructure(Globals.Character.transform);
+                //StructureHelpers.GetClosestStructure(Globals.Character.transform);
+                //StructureHelpers.LogStorageDetailsOfClosestStructure(Globals.Character.transform);
+                var test = StatusEffectFactory.DiscoverAllAttributeConfigs();
             }
 
             if (Input.GetKeyDown(KeyCode.F7))
             {
-                StatusEffectsHelper.LogActiveStatusEffects(Globals.Character);
+                Plugin.Log.LogInfo("GetKeyDown[KeyCode.F7]");
+                string statusEffectName = Constants.Creative_StatusEffectType.Effect_ShelteredCave.ToString();
+                StatusEffectsHelper.CreativeStatusEffect = StatusEffectFactory.CreateStatusEffectClone(statusEffectName);
             }
 
             if (Input.GetKeyDown(KeyCode.F8))
             {
-                GameMapHelpers.LaunchAFairy(Globals.Character.transform);
+                Plugin.Log.LogInfo("GetKeyDown[KeyCode.F8]");
+                Plugin.Log.LogInfo("##############################################");
+                Plugin.Log.LogInfo("#######[ ApplyCreativeStatusEffect ]##########");
+                Plugin.Log.LogInfo("##############################################");
+
+                StatusEffectsHelper.ApplyCreativeStatusEffect(Globals.Character, 30f);
+                Plugin.Log.LogInfo("##############################################");
+                Plugin.Log.LogInfo("##############################################");
+
             }
 
             if (Input.GetKeyDown(KeyCode.F9))
             {
+                //GameMapHelpers.LaunchAFairy(Globals.Character.transform);
+                GameMapHelpers.LaunchAFairyRingSet(Globals.Character.transform, 2);
+                
             }
 
             if (Input.GetKeyDown(KeyCode.F10))

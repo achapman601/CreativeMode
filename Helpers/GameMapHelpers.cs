@@ -29,5 +29,33 @@ namespace eots.bepinex.mod.creative.Helpers
                 Plugin.Log.LogInfo("[CharacterPatch] Explorer registered: MapRevealFairy at origin");
             }   
         }
+
+        public static void LaunchAFairyRingSet(Transform center, int rings = 5, float radiusStep = 200f)
+        {
+            if (center == null)
+            {
+                Plugin.Log.LogWarning("[GameMapHelpers] LaunchAFairyRingSet called with null center.");
+                return;
+            }
+
+            for (int i = 1; i <= rings; i++)
+            {
+                float radius = i * radiusStep;
+
+                GameObject fairyObj = new GameObject($"MapRevealFairy_Ring{i}");
+                var fairy = fairyObj.AddComponent<MapRevealFairy>();
+                fairy.origin = center.position;
+                fairy.radius = radius;
+
+                fairyObj.transform.position = center.position + new Vector3(radius, 0f, 0f);
+
+                var mapManager = GameObject.FindObjectOfType<UIGameMapManager>();
+                if (mapManager != null)
+                {
+                    mapManager.RegisterExplorer(fairyObj.transform);
+                    Plugin.Log.LogInfo($"[CharacterPatch] Explorer registered: MapRevealFairy ring {i} at radius {radius}");
+                }
+            }
+        }
     }
 }

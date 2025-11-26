@@ -8,6 +8,28 @@ namespace eots.bepinex.mod.creative.Core
 {
     public class Constants
     {
+        // Enum of bad effects you want to block
+        public enum Creative_BadStatusEffects
+        {
+            Effect_FallDamage,
+            Effect_Indigestion,
+            Effect_FoodPoisoning,
+            Effect_Small_Happines_Decrease,
+            Effect_Starvation,
+            Effect_Smallpox,
+            Effect_SoreThroat,
+            Effect_Wet,
+            Effect_SleepAnxiety,
+            Effect_WorkAnxiety,
+            Effect_Work,
+            Effect_Famished,
+            Effect_Sleepless,
+            Effect_BossWeakness,
+            Effect_RaidingSpree,
+            Effect_Hallucinations
+        }
+
+
         public enum Creative_StatusEffectType
         {
             Effect_AirRunestone,

@@ -14,8 +14,7 @@ namespace eots.bepinex.mod.creative.Managers
 
         private void Start()
         {
-            ZeroOutNegativeStatusEffects();
-            ApplyStatusEffects();
+            OverrideExistingStatusEffects();
         }
 
         private void Update()
@@ -23,31 +22,18 @@ namespace eots.bepinex.mod.creative.Managers
 
         }
 
-        private void ApplyStatusEffects()
+        private void OverrideExistingStatusEffects()
         {
             StatusEffectsHelper.ApplyAttributeValue(Constants.Creative_TargetAttributeType.Attribute_SprintSpeedMultiplier, 1.2f);
+            StatusEffectsHelper.ApplyAttributeValue(Creative_TargetAttributeType.Attribute_Strength, 30);
+
+            //StatusEffectsHelper.ApplyAttributeValue(Creative_TargetAttributeType.Attribute_Stamina, 0);
+            //StatusEffectsHelper.ApplyAttributeValue(Creative_TargetAttributeType.Attribute_StaminaRegen, 0);
+            //StatusEffectsHelper.ApplyAttributeValue(Creative_TargetAttributeType.Attribute_Vitality, 0);
+            //StatusEffectsHelper.ApplyAttributeValue(Creative_TargetAttributeType.Attribute_HappinessRate, 0);
+            //StatusEffectsHelper.ApplyAttributeValue(Creative_TargetAttributeType.Attribute_Temperature, 0);
         }
 
-        private void ZeroOutNegativeStatusEffects()
-        {
-            // Reset negative stamina values
-            StatusEffectsHelper.ApplyAttributeValue(Creative_TargetAttributeType.Attribute_Stamina, 0);
-
-            // Reset negative stamina regen values
-            StatusEffectsHelper.ApplyAttributeValue(Creative_TargetAttributeType.Attribute_StaminaRegen, 0);
-
-            // Reset negative vitality values
-            StatusEffectsHelper.ApplyAttributeValue(Creative_TargetAttributeType.Attribute_Vitality, 0);
-
-            // Reset negative strength values
-            StatusEffectsHelper.ApplyAttributeValue(Creative_TargetAttributeType.Attribute_Strength, 0);
-
-            // Reset negative happiness rate values
-            StatusEffectsHelper.ApplyAttributeValue(Creative_TargetAttributeType.Attribute_HappinessRate, 0);
-
-            // Reset negative temperature values
-            StatusEffectsHelper.ApplyAttributeValue(Creative_TargetAttributeType.Attribute_Temperature, 0);
-        }
     }
 }
 

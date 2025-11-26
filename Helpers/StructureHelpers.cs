@@ -39,7 +39,6 @@ namespace eots.bepinex.mod.creative.Helpers
             }
         }
 
-        // Reuse your existing GetClosestStructure
         public static Structure GetClosestStructure(Transform playerTransform, float maxDistance = 30.48f)
         {
             Structure[] allStructures = GameObject.FindObjectsOfType<Structure>();
@@ -56,6 +55,7 @@ namespace eots.bepinex.mod.creative.Helpers
                     closestDist = dist;
                     closest = s;
                 }
+                Plugin.Log.LogInfo($"Structure '{s.name}' at distance {dist:F2} meters.");
             }
 
             return closest;

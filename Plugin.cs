@@ -70,6 +70,8 @@ namespace CreativeMode
             Harmony.CreateAndPatchAll(typeof(CharacterPatch));
             Harmony.CreateAndPatchAll(typeof(CreativeModePatches));
             Harmony.CreateAndPatchAll(typeof(StorageInteractionPatch));
+            Harmony.CreateAndPatchAll(typeof(StatusEffectPatches));
+
             //Harmony.CreateAndPatchAll(typeof(UIGameMapManagerPatch));
             //Harmony.CreateAndPatchAll(typeof(StorageInteraction_Start_Patch));
 

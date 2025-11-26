@@ -213,8 +213,7 @@ namespace eots.bepinex.mod.creative.Patches
         [HarmonyPostfix]
         public static void OnFinishSessionPostfix(StorageInteraction __instance, InteractionSession s, InteractionSessionState reason)
         {
-            Plugin.Log.LogInfo("[Patch] StorageInteraction._OnFinishSession fired.");
-            Plugin.Log.LogInfo($"Reason={reason}");
+            Plugin.Log.LogInfo($"[OnFinishSessionPostfix] StorageInteraction Reason={reason}");
         }
 
     }

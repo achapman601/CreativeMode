@@ -1,12 +1,13 @@
 ﻿using CreativeMode;
 using eots.bepinex.mod.Core;
 using eots.bepinex.mod.creative.Core;
+using eots.bepinex.mod.creative.Helpers;
 using SandSailorStudio.Attributes;
 using SSSGame;
-using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
+using System.Text;
 using UnityEngine;
 using static eots.bepinex.mod.creative.Core.Constants;
 using static SSSGame.StatusEffectModifierTable;
@@ -16,6 +17,124 @@ namespace eots.bepinex.mod.Managers.StatusEffects
     public static class StatusEffectsHelper
     {
         private static readonly Dictionary<string, float> _originalValues = new();
+        public static StatusEffect CreativeStatusEffect;
+
+        // Convenience: dump the last intercepted effect
+        public static void DumpCreativeStatusEffect()
+        {
+            Plugin.Log.LogInfo("##############################################");
+            Plugin.Log.LogInfo("##############################################");
+            var dump = DescribeEffect(CreativeStatusEffect);
+            Plugin.Log.LogInfo(dump);
+            Plugin.Log.LogInfo("##############################################");
+        }
+
+        public static void ApplyCreativeStatusEffect(Character character, float duration = 10f)
+        {
+          
+            if (CreativeStatusEffect?.table == null)
+            {
+                Plugin.Log.LogError("[ApplyCreativeStatusEffect] CreativeStatusEffect or its table is null.");
+                return;
+            }
+
+            // Load all sprites once (e.g. at startup)
+            SpriteHelpers.LoadAllSprites();
+
+            // Fetch a sprite by name
+            //UIFlat_Icon_flower"
+            string iconName = "UIFlat_icon_house2";
+            var newIcon = SpriteHelpers.FetchSprite(iconName);
+
+            CreativeStatusEffect.table.icon = newIcon;
+            CreativeStatusEffect.table.iconColor = Color.green;
+            CreativeStatusEffect.table.textColor = Color.white;
+            CreativeStatusEffect.table.messageTextAdded = "Creative Rest applied!";
+            CreativeStatusEffect.table.messageTextRemoved = "Creative Rest removed!"; 
+            CreativeStatusEffect.table.localizedDescription = "In Creative Mode, you are free from all restrictions and can build without limits.";
+            CreativeStatusEffect.table.name = "Creative Mode";
+            CreativeStatusEffect.duration = 60f;
+
+
+            var manager = character?.GetStatusEffectManager();
+            if (manager == null)
+            {
+                Plugin.Log.LogWarning("[StatusEffectApplyPostfix] Manager was null, skipping apply.");
+                return;
+            }
+            manager.Apply(CreativeStatusEffect);
+            Plugin.Log.LogInfo($"Applied test effect: {CreativeStatusEffect.table.name}");
+        }
+
+        // New helper: dump the full structure of a StatusEffect
+        public static string DescribeEffect(StatusEffect effect)
+        {
+            if (effect == null)
+                return "Effect is null";
+
+            var sb = new StringBuilder();
+
+            sb.AppendLine("=== StatusEffect Dump ===");
+            sb.AppendLine($"Table: {effect.table}");
+            sb.AppendLine($"Duration: {effect.duration}");
+            sb.AppendLine($"Persistent: {effect.persistent}");
+
+            // If the table has metadata, print that too
+            if (effect.table != null)
+            {
+                sb.AppendLine("--- Table Info ---");
+                sb.AppendLine($"ID: {effect.table.id}");
+                sb.AppendLine($"Name: {effect.table.localizedName}");
+                sb.AppendLine($"Description: {effect.table.localizedDescription}");
+                sb.AppendLine($"EffectType: {effect.table.effectType}");
+                sb.AppendLine($"MaxStacks: {effect.table.maxStacks}");
+                sb.AppendLine($"StackingBehaviour: {effect.table.stackingBehavior}");
+                sb.AppendLine($"Icon: {effect.table.icon}");
+                sb.AppendLine($"IconColor: {effect.table.iconColor}");
+                sb.AppendLine($"TextColor: {effect.table.textColor}");
+                sb.AppendLine($"UniqueNotification: {effect.table.uniqueNotification}");
+                sb.AppendLine($"MessageAdded: {effect.table.messageTextAdded}");
+                sb.AppendLine($"MessageRemoved: {effect.table.messageTextRemoved}");
+                sb.AppendLine($"DialogueAdded: {effect.table.dialogueAdded}");
+                sb.AppendLine($"DialogueRemoved: {effect.table.dialogueRemoved}");
+                sb.AppendLine($"FX Prefab: {effect.table.fxPrefab}");
+                sb.AppendLine($"Local FX Prefab: {effect.table.localFxPrefab}");
+                sb.AppendLine($"Root FX Prefab: {effect.table.rootFxPrefab}");
+
+                // Attributes
+                if (effect.table.attrElements != null)
+                {
+                    sb.AppendLine("--- Attribute Elements ---");
+                    foreach (var attr in effect.table.attrElements)
+                    {
+                        sb.AppendLine($"Target: {attr.targetAttribute}, Modifier: {attr.modifier}");
+                    }
+                }
+
+                if (effect.table.vattrElements != null)
+                {
+                    sb.AppendLine("--- Variable Attribute Elements ---");
+                    foreach (var vattr in effect.table.vattrElements)
+                    {
+                        sb.AppendLine($"Target: {vattr.targetAttribute}, Modifier: {vattr.modifier}");
+                    }
+                }
+
+                if (effect.table.CureList != null)
+                {
+                    sb.AppendLine("--- Cure List ---");
+                    foreach (var cure in effect.table.CureList)
+                    {
+                        sb.AppendLine($"Cures: {cure.localizedName}");
+                    }
+                }
+            }
+
+            return sb.ToString();
+        }
+
+
+
 
         public static void CacheOriginalValues()
         {
@@ -65,13 +184,13 @@ namespace eots.bepinex.mod.Managers.StatusEffects
                     if (item?.targetAttribute?.name == attributeName)
                     {
                         SetModifierValueSafely(item, value);
-                        Plugin.Log.LogInfo($"[StatusEffectsHelper] Set {attributeName} to {value}");
+                        //Plugin.Log.LogInfo($"[StatusEffectsHelper] Set {attributeName} to {value}");
                     }
                 }
             }
         }
 
-        public static void AddOrUpdateAttribute(Creative_StatusEffectType effect,Creative_TargetAttributeType attribute,float value)
+        public static void AddOrUpdateAttribute(Creative_StatusEffectType effect, Creative_TargetAttributeType attribute, float value)
         {
             var blueprints = DiscoverAllStatusEffectBlueprints();
             if (blueprints == null || blueprints.Count == 0)
@@ -118,7 +237,7 @@ namespace eots.bepinex.mod.Managers.StatusEffects
             if (existing != null)
             {
                 SetModifierValueSafely(existing, value);
-                Plugin.Log.LogInfo($"[StatusEffectsHelper] Updated {attributeName} to {value} in {effectName}");
+                //Plugin.Log.LogInfo($"[StatusEffectsHelper] Updated {attributeName} to {value} in {effectName}");
             }
             else
             {
@@ -172,9 +291,7 @@ namespace eots.bepinex.mod.Managers.StatusEffects
                         {
                             SetModifierValueSafely(el, 0f);
 
-                            Plugin.Log.LogInfo(
-                                $"[StatusEffectsHelper] Zeroed out {el.targetAttribute.name} (was {currentValue}) in {bp.name}"
-                            );
+                            //Plugin.Log.LogInfo($"[StatusEffectsHelper] Zeroed out {el.targetAttribute.name} (was {currentValue}) in {bp.name}");
                         }
                     }
                 }
@@ -187,56 +304,6 @@ namespace eots.bepinex.mod.Managers.StatusEffects
             }
         }
 
-        public static void ApplyColdResistanceToAllRunestones()
-        {
-            // List all runestone effects from your enum
-            var runestones = new[]
-            {
-                Creative_StatusEffectType.Effect_FireRunestone,
-                Creative_StatusEffectType.Effect_WaterRunestone,
-                Creative_StatusEffectType.Effect_EarthRunestone,
-                Creative_StatusEffectType.Effect_AirRunestone,
-                // Add any other runestones defined in your enum
-            };
-            
-            foreach (var rune in runestones)
-            {
-                AddOrUpdateAttribute(
-                    rune,
-                    Creative_TargetAttributeType.Attribute_ColdResistance,
-                    1000f
-                );
-            }
-
-            Plugin.Log.LogInfo("[StatusEffectsHelper] Applied ColdResistance=1000 to all runestones.");
-        }
-
-        public static void RestoreOriginalValues()
-        {
-            var blueprints = DiscoverAllStatusEffectBlueprints();
-            if (blueprints == null || blueprints.Count == 0)
-            {
-                Plugin.Log.LogWarning("[StatusEffectsHelper] No status effect blueprints found when restoring values.");
-                return;
-            }
-
-            foreach (var se in blueprints)
-            {
-                if (se?.attrElements == null) continue;
-
-                foreach (var item in se.attrElements)
-                {
-                    var attrName = item?.targetAttribute?.name;
-                    if (string.IsNullOrEmpty(attrName)) continue;
-
-                    if (_originalValues.TryGetValue(attrName, out var original))
-                    {
-                        SetModifierValueSafely(item, original);
-                        Plugin.Log.LogInfo($"[StatusEffectsHelper] Restored {attrName} to {original}");
-                    }
-                }
-            }
-        }
 
         public static void LogActiveStatusEffects(Character character)
         {
@@ -294,7 +361,7 @@ namespace eots.bepinex.mod.Managers.StatusEffects
         // Internal helpers
         // -------------------------
 
-        private static List<StatusEffectModifierTable> DiscoverAllStatusEffectBlueprints()
+        public static List<StatusEffectModifierTable> DiscoverAllStatusEffectBlueprints()
         {
             try
             {
@@ -324,7 +391,7 @@ namespace eots.bepinex.mod.Managers.StatusEffects
             }
         }
 
-        private static float SafeGetModifierValue(dynamic attrElement)
+        public static float SafeGetModifierValue(dynamic attrElement)
         {
             if (attrElement == null) return 0f;
 
@@ -360,7 +427,7 @@ namespace eots.bepinex.mod.Managers.StatusEffects
             return 0f;
         }
 
-        private static void SetModifierValueSafely(dynamic attrElement, float newValue)
+        public static void SetModifierValueSafely(dynamic attrElement, float newValue)
         {
             if (attrElement == null) return;
 
@@ -443,7 +510,7 @@ namespace eots.bepinex.mod.Managers.StatusEffects
             }
         }
 
-        private static string SafeGetDisplayName(StatusEffectModifierTable bp)
+        public static string SafeGetDisplayName(StatusEffectModifierTable bp)
         {
             if (bp == null) return string.Empty;
 
