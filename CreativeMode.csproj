@@ -1,0 +1,559 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+	  <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+	  <LangVersion>latest</LangVersion>
+	  <RestoreAdditionalProjectSources>
+		  https://api.nuget.org/v3/index.json;
+		  https://nuget.bepinex.dev/v3/index.json;
+		  https://nuget.samboy.dev/v3/index.json
+	  </RestoreAdditionalProjectSources>
+	  <RootNamespace>eots.bepinex.mod.creative</RootNamespace>
+	  <AssemblyVersion>1.0.0</AssemblyVersion>
+	  <FileVersion>$(AssemblyVersion)</FileVersion>
+	  <Version>$(AssemblyVersion)</Version>
+  </PropertyGroup>
+
+	<ItemGroup>
+		<PackageReference Include="BepInEx.Unity.IL2CPP" Version="6.0.0-be.*" IncludeAssets="compile" />
+		<PackageReference Include="BepInEx.PluginInfoProps" Version="2.*" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<Reference Include="Assembly-CSharp">
+			<HintPath>..\runemaster.bepinex.interops\libs\Assembly-CSharp.dll</HintPath>
+			<Private>False</Private>
+		</Reference>
+		<Reference Include="Assembly-CSharp-firstpass">
+			<HintPath>..\runemaster.bepinex.interops\libs\Assembly-CSharp-firstpass.dll</HintPath>
+			<Private>False</Private>
+		</Reference>
+		<Reference Include="AstarPathfindingProject">
+			<HintPath>..\runemaster.bepinex.interops\libs\AstarPathfindingProject.dll</HintPath>
+			<Private>False</Private>
+		</Reference>
+		<Reference Include="AwesomeTechnologies.TouchReactSystemPro.Runtime">
+			<HintPath>..\runemaster.bepinex.interops\libs\AwesomeTechnologies.TouchReactSystemPro.Runtime.dll</HintPath>
+			<Private>False</Private>
+		</Reference>
+		<Reference Include="AwesomeTechnologies.VegetationStudioPro.Runtime">
+			<HintPath>..\runemaster.bepinex.interops\libs\AwesomeTechnologies.VegetationStudioPro.Runtime.dll</HintPath>
+			<Private>False</Private>
+		</Reference>
+		<Reference Include="Cinemachine">
+			<HintPath>..\runemaster.bepinex.interops\libs\Cinemachine.dll</HintPath>
+			<Private>False</Private>
+		</Reference>
+		<Reference Include="com.rlabrecque.steamworks.net">
+			<HintPath>..\runemaster.bepinex.interops\libs\com.rlabrecque.steamworks.net.dll</HintPath>
+			<Private>False</Private>
+		</Reference>
+		<Reference Include="Fusion.Addressables">
+			<HintPath>..\runemaster.bepinex.interops\libs\Fusion.Addressables.dll</HintPath>
+			<Private>False</Private>
+		</Reference>
+		<Reference Include="Fusion.Common">
+			<HintPath>..\runemaster.bepinex.interops\libs\Fusion.Common.dll</HintPath>
+			<Private>False</Private>
+		</Reference>
+		<Reference Include="Fusion.Realtime">
+			<HintPath>..\runemaster.bepinex.interops\libs\Fusion.Realtime.dll</HintPath>
+			<Private>False</Private>
+		</Reference>
+		<Reference Include="Fusion.Runtime">
+			<HintPath>..\runemaster.bepinex.interops\libs\Fusion.Runtime.dll</HintPath>
+			<Private>False</Private>
+		</Reference>
+		<Reference Include="Fusion.Sockets">
+			<HintPath>..\runemaster.bepinex.interops\libs\Fusion.Sockets.dll</HintPath>
+			<Private>False</Private>
+		</Reference>
+		<Reference Include="Il2CppMono.Security">
+			<HintPath>..\runemaster.bepinex.interops\libs\Il2CppMono.Security.dll</HintPath>
+			<Private>False</Private>
+		</Reference>
+		<Reference Include="Il2Cppmscorlib">
+			<HintPath>..\runemaster.bepinex.interops\libs\Il2Cppmscorlib.dll</HintPath>
+			<Private>False</Private>
+		</Reference>
+		<Reference Include="Il2CppSystem">
+			<HintPath>..\runemaster.bepinex.interops\libs\Il2CppSystem.dll</HintPath>
+			<Private>False</Private>
+		</Reference>
+		<Reference Include="Il2CppSystem.Configuration">
+			<HintPath>..\runemaster.bepinex.interops\libs\Il2CppSystem.Configuration.dll</HintPath>
+			<Private>False</Private>
+		</Reference>
+		<Reference Include="Il2CppSystem.Core">
+			<HintPath>..\runemaster.bepinex.interops\libs\Il2CppSystem.Core.dll</HintPath>
+			<Private>False</Private>
+		</Reference>
+		<Reference Include="Il2CppSystem.Data">
+			<HintPath>..\runemaster.bepinex.interops\libs\Il2CppSystem.Data.dll</HintPath>
+			<Private>False</Private>
+		</Reference>
+		<Reference Include="Il2CppSystem.Drawing">
+			<HintPath>..\runemaster.bepinex.interops\libs\Il2CppSystem.Drawing.dll</HintPath>
+			<Private>False</Private>
+		</Reference>
+		<Reference Include="Il2CppSystem.Numerics">
+			<HintPath>..\runemaster.bepinex.interops\libs\Il2CppSystem.Numerics.dll</HintPath>
+			<Private>False</Private>
+		</Reference>
+		<Reference Include="Il2CppSystem.Runtime.Serialization">
+			<HintPath>..\runemaster.bepinex.interops\libs\Il2CppSystem.Runtime.Serialization.dll</HintPath>
+			<Private>False</Private>
+		</Reference>
+		<Reference Include="Il2CppSystem.Xml">
+			<HintPath>..\runemaster.bepinex.interops\libs\Il2CppSystem.Xml.dll</HintPath>
+			<Private>False</Private>
+		</Reference>
+		<Reference Include="Il2CppSystem.Xml.Linq">
+			<HintPath>..\runemaster.bepinex.interops\libs\Il2CppSystem.Xml.Linq.dll</HintPath>
+			<Private>False</Private>
+		</Reference>
+		<Reference Include="JBooth.MicroSplat.Core">
+			<HintPath>..\runemaster.bepinex.interops\libs\JBooth.MicroSplat.Core.dll</HintPath>
+			<Private>False</Private>
+		</Reference>
+		<Reference Include="MagicaClothV2">
+			<HintPath>..\runemaster.bepinex.interops\libs\MagicaClothV2.dll</HintPath>
+			<Private>False</Private>
+		</Reference>
+		<Reference Include="NanoSockets">
+			<HintPath>..\runemaster.bepinex.interops\libs\NanoSockets.dll</HintPath>
+			<Private>False</Private>
+		</Reference>
+		<Reference Include="NaughtyCharacter">
+			<HintPath>..\runemaster.bepinex.interops\libs\NaughtyCharacter.dll</HintPath>
+			<Private>False</Private>
+		</Reference>
+		<Reference Include="Newtonsoft.Json">
+			<HintPath>..\runemaster.bepinex.interops\libs\Newtonsoft.Json.dll</HintPath>
+			<Private>False</Private>
+		</Reference>
+		<Reference Include="Pathfinding.ClipperLib">
+			<HintPath>..\runemaster.bepinex.interops\libs\Pathfinding.ClipperLib.dll</HintPath>
+			<Private>False</Private>
+		</Reference>
+		<Reference Include="Pathfinding.Ionic.Zip.Reduced">
+			<HintPath>..\runemaster.bepinex.interops\libs\Pathfinding.Ionic.Zip.Reduced.dll</HintPath>
+			<Private>False</Private>
+		</Reference>
+		<Reference Include="Pathfinding.Poly2Tri">
+			<HintPath>..\runemaster.bepinex.interops\libs\Pathfinding.Poly2Tri.dll</HintPath>
+			<Private>False</Private>
+		</Reference>
+		<Reference Include="Photon3Unity3D">
+			<HintPath>..\runemaster.bepinex.interops\libs\Photon3Unity3D.dll</HintPath>
+			<Private>False</Private>
+		</Reference>
+		<Reference Include="PhotonChat">
+			<HintPath>..\runemaster.bepinex.interops\libs\PhotonChat.dll</HintPath>
+			<Private>False</Private>
+		</Reference>
+		<Reference Include="PhotonRealtime">
+			<HintPath>..\runemaster.bepinex.interops\libs\PhotonRealtime.dll</HintPath>
+			<Private>False</Private>
+		</Reference>
+		<Reference Include="PlayFab">
+			<HintPath>..\runemaster.bepinex.interops\libs\PlayFab.dll</HintPath>
+			<Private>False</Private>
+		</Reference>
+		<Reference Include="SandSailorStudio">
+			<HintPath>..\runemaster.bepinex.interops\libs\SandSailorStudio.dll</HintPath>
+			<Private>False</Private>
+		</Reference>
+		<Reference Include="Unity.AI.Navigation">
+			<HintPath>..\runemaster.bepinex.interops\libs\Unity.AI.Navigation.dll</HintPath>
+			<Private>False</Private>
+		</Reference>
+		<Reference Include="Unity.Animation.Rigging">
+			<HintPath>..\runemaster.bepinex.interops\libs\Unity.Animation.Rigging.dll</HintPath>
+			<Private>False</Private>
+		</Reference>
+		<Reference Include="Unity.Burst">
+			<HintPath>..\runemaster.bepinex.interops\libs\Unity.Burst.dll</HintPath>
+			<Private>False</Private>
+		</Reference>
+		<Reference Include="Unity.Burst.Unsafe">
+			<HintPath>..\runemaster.bepinex.interops\libs\Unity.Burst.Unsafe.dll</HintPath>
+			<Private>False</Private>
+		</Reference>
+		<Reference Include="Unity.Collections">
+			<HintPath>..\runemaster.bepinex.interops\libs\Unity.Collections.dll</HintPath>
+			<Private>False</Private>
+		</Reference>
+		<Reference Include="Unity.Collections.LowLevel.ILSupport">
+			<HintPath>..\runemaster.bepinex.interops\libs\Unity.Collections.LowLevel.ILSupport.dll</HintPath>
+			<Private>False</Private>
+		</Reference>
+		<Reference Include="Unity.DemoTeam.DigitalHuman.ShaderLibrary">
+			<HintPath>..\runemaster.bepinex.interops\libs\Unity.DemoTeam.DigitalHuman.ShaderLibrary.dll</HintPath>
+			<Private>False</Private>
+		</Reference>
+		<Reference Include="Unity.InputSystem">
+			<HintPath>..\runemaster.bepinex.interops\libs\Unity.InputSystem.dll</HintPath>
+			<Private>False</Private>
+		</Reference>
+		<Reference Include="Unity.InputSystem.ForUI">
+			<HintPath>..\runemaster.bepinex.interops\libs\Unity.InputSystem.ForUI.dll</HintPath>
+			<Private>False</Private>
+		</Reference>
+		<Reference Include="Unity.Mathematics">
+			<HintPath>..\runemaster.bepinex.interops\libs\Unity.Mathematics.dll</HintPath>
+			<Private>False</Private>
+		</Reference>
+		<Reference Include="Unity.Postprocessing.Runtime">
+			<HintPath>..\runemaster.bepinex.interops\libs\Unity.Postprocessing.Runtime.dll</HintPath>
+			<Private>False</Private>
+		</Reference>
+		<Reference Include="Unity.RenderPipelines.Core.Runtime">
+			<HintPath>..\runemaster.bepinex.interops\libs\Unity.RenderPipelines.Core.Runtime.dll</HintPath>
+			<Private>False</Private>
+		</Reference>
+		<Reference Include="Unity.RenderPipelines.HighDefinition.Config.Runtime">
+			<HintPath>..\runemaster.bepinex.interops\libs\Unity.RenderPipelines.HighDefinition.Config.Runtime.dll</HintPath>
+			<Private>False</Private>
+		</Reference>
+		<Reference Include="Unity.RenderPipelines.HighDefinition.Runtime">
+			<HintPath>..\runemaster.bepinex.interops\libs\Unity.RenderPipelines.HighDefinition.Runtime.dll</HintPath>
+			<Private>False</Private>
+		</Reference>
+		<Reference Include="Unity.Services.Analytics">
+			<HintPath>..\runemaster.bepinex.interops\libs\Unity.Services.Analytics.dll</HintPath>
+			<Private>False</Private>
+		</Reference>
+		<Reference Include="Unity.Services.Core">
+			<HintPath>..\runemaster.bepinex.interops\libs\Unity.Services.Core.dll</HintPath>
+			<Private>False</Private>
+		</Reference>
+		<Reference Include="Unity.Services.Core.Configuration">
+			<HintPath>..\runemaster.bepinex.interops\libs\Unity.Services.Core.Configuration.dll</HintPath>
+			<Private>False</Private>
+		</Reference>
+		<Reference Include="Unity.Services.Core.Device">
+			<HintPath>..\runemaster.bepinex.interops\libs\Unity.Services.Core.Device.dll</HintPath>
+			<Private>False</Private>
+		</Reference>
+		<Reference Include="Unity.Services.Core.Environments.Internal">
+			<HintPath>..\runemaster.bepinex.interops\libs\Unity.Services.Core.Environments.Internal.dll</HintPath>
+			<Private>False</Private>
+		</Reference>
+		<Reference Include="Unity.Services.Core.Internal">
+			<HintPath>..\runemaster.bepinex.interops\libs\Unity.Services.Core.Internal.dll</HintPath>
+			<Private>False</Private>
+		</Reference>
+		<Reference Include="Unity.Services.Core.Registration">
+			<HintPath>..\runemaster.bepinex.interops\libs\Unity.Services.Core.Registration.dll</HintPath>
+			<Private>False</Private>
+		</Reference>
+		<Reference Include="Unity.Services.Core.Scheduler">
+			<HintPath>..\runemaster.bepinex.interops\libs\Unity.Services.Core.Scheduler.dll</HintPath>
+			<Private>False</Private>
+		</Reference>
+		<Reference Include="Unity.Services.Core.Telemetry">
+			<HintPath>..\runemaster.bepinex.interops\libs\Unity.Services.Core.Telemetry.dll</HintPath>
+			<Private>False</Private>
+		</Reference>
+		<Reference Include="Unity.Services.Core.Threading">
+			<HintPath>..\runemaster.bepinex.interops\libs\Unity.Services.Core.Threading.dll</HintPath>
+			<Private>False</Private>
+		</Reference>
+		<Reference Include="Unity.TextMeshPro">
+			<HintPath>..\runemaster.bepinex.interops\libs\Unity.TextMeshPro.dll</HintPath>
+			<Private>False</Private>
+		</Reference>
+		<Reference Include="Unity.Timeline">
+			<HintPath>..\runemaster.bepinex.interops\libs\Unity.Timeline.dll</HintPath>
+			<Private>False</Private>
+		</Reference>
+		<Reference Include="Unity.VisualEffectGraph.Runtime">
+			<HintPath>..\runemaster.bepinex.interops\libs\Unity.VisualEffectGraph.Runtime.dll</HintPath>
+			<Private>False</Private>
+		</Reference>
+		<Reference Include="UnityEngine">
+			<HintPath>..\runemaster.bepinex.interops\libs\UnityEngine.dll</HintPath>
+			<Private>False</Private>
+		</Reference>
+		<Reference Include="UnityEngine.AccessibilityModule">
+			<HintPath>..\runemaster.bepinex.interops\libs\UnityEngine.AccessibilityModule.dll</HintPath>
+			<Private>False</Private>
+		</Reference>
+		<Reference Include="UnityEngine.AIModule">
+			<HintPath>..\runemaster.bepinex.interops\libs\UnityEngine.AIModule.dll</HintPath>
+			<Private>False</Private>
+		</Reference>
+		<Reference Include="UnityEngine.AndroidJNIModule">
+			<HintPath>..\runemaster.bepinex.interops\libs\UnityEngine.AndroidJNIModule.dll</HintPath>
+			<Private>False</Private>
+		</Reference>
+		<Reference Include="UnityEngine.AnimationModule">
+			<HintPath>..\runemaster.bepinex.interops\libs\UnityEngine.AnimationModule.dll</HintPath>
+			<Private>False</Private>
+		</Reference>
+		<Reference Include="UnityEngine.AssetBundleModule">
+			<HintPath>..\runemaster.bepinex.interops\libs\UnityEngine.AssetBundleModule.dll</HintPath>
+			<Private>False</Private>
+		</Reference>
+		<Reference Include="UnityEngine.AudioModule">
+			<HintPath>..\runemaster.bepinex.interops\libs\UnityEngine.AudioModule.dll</HintPath>
+			<Private>False</Private>
+		</Reference>
+		<Reference Include="UnityEngine.ClothModule">
+			<HintPath>..\runemaster.bepinex.interops\libs\UnityEngine.ClothModule.dll</HintPath>
+			<Private>False</Private>
+		</Reference>
+		<Reference Include="UnityEngine.ClusterInputModule">
+			<HintPath>..\runemaster.bepinex.interops\libs\UnityEngine.ClusterInputModule.dll</HintPath>
+			<Private>False</Private>
+		</Reference>
+		<Reference Include="UnityEngine.ClusterRendererModule">
+			<HintPath>..\runemaster.bepinex.interops\libs\UnityEngine.ClusterRendererModule.dll</HintPath>
+			<Private>False</Private>
+		</Reference>
+		<Reference Include="UnityEngine.ContentLoadModule">
+			<HintPath>..\runemaster.bepinex.interops\libs\UnityEngine.ContentLoadModule.dll</HintPath>
+			<Private>False</Private>
+		</Reference>
+		<Reference Include="UnityEngine.CoreModule">
+			<HintPath>..\runemaster.bepinex.interops\libs\UnityEngine.CoreModule.dll</HintPath>
+			<Private>False</Private>
+		</Reference>
+		<Reference Include="UnityEngine.CrashReportingModule">
+			<HintPath>..\runemaster.bepinex.interops\libs\UnityEngine.CrashReportingModule.dll</HintPath>
+			<Private>False</Private>
+		</Reference>
+		<Reference Include="UnityEngine.DirectorModule">
+			<HintPath>..\runemaster.bepinex.interops\libs\UnityEngine.DirectorModule.dll</HintPath>
+			<Private>False</Private>
+		</Reference>
+		<Reference Include="UnityEngine.DSPGraphModule">
+			<HintPath>..\runemaster.bepinex.interops\libs\UnityEngine.DSPGraphModule.dll</HintPath>
+			<Private>False</Private>
+		</Reference>
+		<Reference Include="UnityEngine.GameCenterModule">
+			<HintPath>..\runemaster.bepinex.interops\libs\UnityEngine.GameCenterModule.dll</HintPath>
+			<Private>False</Private>
+		</Reference>
+		<Reference Include="UnityEngine.GIModule">
+			<HintPath>..\runemaster.bepinex.interops\libs\UnityEngine.GIModule.dll</HintPath>
+			<Private>False</Private>
+		</Reference>
+		<Reference Include="UnityEngine.GridModule">
+			<HintPath>..\runemaster.bepinex.interops\libs\UnityEngine.GridModule.dll</HintPath>
+			<Private>False</Private>
+		</Reference>
+		<Reference Include="UnityEngine.HotReloadModule">
+			<HintPath>..\runemaster.bepinex.interops\libs\UnityEngine.HotReloadModule.dll</HintPath>
+			<Private>False</Private>
+		</Reference>
+		<Reference Include="UnityEngine.ImageConversionModule">
+			<HintPath>..\runemaster.bepinex.interops\libs\UnityEngine.ImageConversionModule.dll</HintPath>
+			<Private>False</Private>
+		</Reference>
+		<Reference Include="UnityEngine.IMGUIModule">
+			<HintPath>..\runemaster.bepinex.interops\libs\UnityEngine.IMGUIModule.dll</HintPath>
+			<Private>False</Private>
+		</Reference>
+		<Reference Include="UnityEngine.InputLegacyModule">
+			<HintPath>..\runemaster.bepinex.interops\libs\UnityEngine.InputLegacyModule.dll</HintPath>
+			<Private>False</Private>
+		</Reference>
+		<Reference Include="UnityEngine.InputModule">
+			<HintPath>..\runemaster.bepinex.interops\libs\UnityEngine.InputModule.dll</HintPath>
+			<Private>False</Private>
+		</Reference>
+		<Reference Include="UnityEngine.JSONSerializeModule">
+			<HintPath>..\runemaster.bepinex.interops\libs\UnityEngine.JSONSerializeModule.dll</HintPath>
+			<Private>False</Private>
+		</Reference>
+		<Reference Include="UnityEngine.LocalizationModule">
+			<HintPath>..\runemaster.bepinex.interops\libs\UnityEngine.LocalizationModule.dll</HintPath>
+			<Private>False</Private>
+		</Reference>
+		<Reference Include="UnityEngine.NVIDIAModule">
+			<HintPath>..\runemaster.bepinex.interops\libs\UnityEngine.NVIDIAModule.dll</HintPath>
+			<Private>False</Private>
+		</Reference>
+		<Reference Include="UnityEngine.ParticleSystemModule">
+			<HintPath>..\runemaster.bepinex.interops\libs\UnityEngine.ParticleSystemModule.dll</HintPath>
+			<Private>False</Private>
+		</Reference>
+		<Reference Include="UnityEngine.PerformanceReportingModule">
+			<HintPath>..\runemaster.bepinex.interops\libs\UnityEngine.PerformanceReportingModule.dll</HintPath>
+			<Private>False</Private>
+		</Reference>
+		<Reference Include="UnityEngine.Physics2DModule">
+			<HintPath>..\runemaster.bepinex.interops\libs\UnityEngine.Physics2DModule.dll</HintPath>
+			<Private>False</Private>
+		</Reference>
+		<Reference Include="UnityEngine.PhysicsModule">
+			<HintPath>..\runemaster.bepinex.interops\libs\UnityEngine.PhysicsModule.dll</HintPath>
+			<Private>False</Private>
+		</Reference>
+		<Reference Include="UnityEngine.ProfilerModule">
+			<HintPath>..\runemaster.bepinex.interops\libs\UnityEngine.ProfilerModule.dll</HintPath>
+			<Private>False</Private>
+		</Reference>
+		<Reference Include="UnityEngine.PropertiesModule">
+			<HintPath>..\runemaster.bepinex.interops\libs\UnityEngine.PropertiesModule.dll</HintPath>
+			<Private>False</Private>
+		</Reference>
+		<Reference Include="UnityEngine.RuntimeInitializeOnLoadManagerInitializerModule">
+			<HintPath>..\runemaster.bepinex.interops\libs\UnityEngine.RuntimeInitializeOnLoadManagerInitializerModule.dll</HintPath>
+			<Private>False</Private>
+		</Reference>
+		<Reference Include="UnityEngine.ScreenCaptureModule">
+			<HintPath>..\runemaster.bepinex.interops\libs\UnityEngine.ScreenCaptureModule.dll</HintPath>
+			<Private>False</Private>
+		</Reference>
+		<Reference Include="UnityEngine.SharedInternalsModule">
+			<HintPath>..\runemaster.bepinex.interops\libs\UnityEngine.SharedInternalsModule.dll</HintPath>
+			<Private>False</Private>
+		</Reference>
+		<Reference Include="UnityEngine.SpriteMaskModule">
+			<HintPath>..\runemaster.bepinex.interops\libs\UnityEngine.SpriteMaskModule.dll</HintPath>
+			<Private>False</Private>
+		</Reference>
+		<Reference Include="UnityEngine.SpriteShapeModule">
+			<HintPath>..\runemaster.bepinex.interops\libs\UnityEngine.SpriteShapeModule.dll</HintPath>
+			<Private>False</Private>
+		</Reference>
+		<Reference Include="UnityEngine.StreamingModule">
+			<HintPath>..\runemaster.bepinex.interops\libs\UnityEngine.StreamingModule.dll</HintPath>
+			<Private>False</Private>
+		</Reference>
+		<Reference Include="UnityEngine.SubstanceModule">
+			<HintPath>..\runemaster.bepinex.interops\libs\UnityEngine.SubstanceModule.dll</HintPath>
+			<Private>False</Private>
+		</Reference>
+		<Reference Include="UnityEngine.SubsystemsModule">
+			<HintPath>..\runemaster.bepinex.interops\libs\UnityEngine.SubsystemsModule.dll</HintPath>
+			<Private>False</Private>
+		</Reference>
+		<Reference Include="UnityEngine.TerrainModule">
+			<HintPath>..\runemaster.bepinex.interops\libs\UnityEngine.TerrainModule.dll</HintPath>
+			<Private>False</Private>
+		</Reference>
+		<Reference Include="UnityEngine.TerrainPhysicsModule">
+			<HintPath>..\runemaster.bepinex.interops\libs\UnityEngine.TerrainPhysicsModule.dll</HintPath>
+			<Private>False</Private>
+		</Reference>
+		<Reference Include="UnityEngine.TextCoreFontEngineModule">
+			<HintPath>..\runemaster.bepinex.interops\libs\UnityEngine.TextCoreFontEngineModule.dll</HintPath>
+			<Private>False</Private>
+		</Reference>
+		<Reference Include="UnityEngine.TextCoreTextEngineModule">
+			<HintPath>..\runemaster.bepinex.interops\libs\UnityEngine.TextCoreTextEngineModule.dll</HintPath>
+			<Private>False</Private>
+		</Reference>
+		<Reference Include="UnityEngine.TextRenderingModule">
+			<HintPath>..\runemaster.bepinex.interops\libs\UnityEngine.TextRenderingModule.dll</HintPath>
+			<Private>False</Private>
+		</Reference>
+		<Reference Include="UnityEngine.TilemapModule">
+			<HintPath>..\runemaster.bepinex.interops\libs\UnityEngine.TilemapModule.dll</HintPath>
+			<Private>False</Private>
+		</Reference>
+		<Reference Include="UnityEngine.TLSModule">
+			<HintPath>..\runemaster.bepinex.interops\libs\UnityEngine.TLSModule.dll</HintPath>
+			<Private>False</Private>
+		</Reference>
+		<Reference Include="UnityEngine.UI">
+			<HintPath>..\runemaster.bepinex.interops\libs\UnityEngine.UI.dll</HintPath>
+			<Private>False</Private>
+		</Reference>
+		<Reference Include="UnityEngine.UIElementsModule">
+			<HintPath>..\runemaster.bepinex.interops\libs\UnityEngine.UIElementsModule.dll</HintPath>
+			<Private>False</Private>
+		</Reference>
+		<Reference Include="UnityEngine.UIModule">
+			<HintPath>..\runemaster.bepinex.interops\libs\UnityEngine.UIModule.dll</HintPath>
+			<Private>False</Private>
+		</Reference>
+		<Reference Include="UnityEngine.UmbraModule">
+			<HintPath>..\runemaster.bepinex.interops\libs\UnityEngine.UmbraModule.dll</HintPath>
+			<Private>False</Private>
+		</Reference>
+		<Reference Include="UnityEngine.UnityAnalyticsCommonModule">
+			<HintPath>..\runemaster.bepinex.interops\libs\UnityEngine.UnityAnalyticsCommonModule.dll</HintPath>
+			<Private>False</Private>
+		</Reference>
+		<Reference Include="UnityEngine.UnityAnalyticsModule">
+			<HintPath>..\runemaster.bepinex.interops\libs\UnityEngine.UnityAnalyticsModule.dll</HintPath>
+			<Private>False</Private>
+		</Reference>
+		<Reference Include="UnityEngine.UnityConnectModule">
+			<HintPath>..\runemaster.bepinex.interops\libs\UnityEngine.UnityConnectModule.dll</HintPath>
+			<Private>False</Private>
+		</Reference>
+		<Reference Include="UnityEngine.UnityCurlModule">
+			<HintPath>..\runemaster.bepinex.interops\libs\UnityEngine.UnityCurlModule.dll</HintPath>
+			<Private>False</Private>
+		</Reference>
+		<Reference Include="UnityEngine.UnityTestProtocolModule">
+			<HintPath>..\runemaster.bepinex.interops\libs\UnityEngine.UnityTestProtocolModule.dll</HintPath>
+			<Private>False</Private>
+		</Reference>
+		<Reference Include="UnityEngine.UnityWebRequestAssetBundleModule">
+			<HintPath>..\runemaster.bepinex.interops\libs\UnityEngine.UnityWebRequestAssetBundleModule.dll</HintPath>
+			<Private>False</Private>
+		</Reference>
+		<Reference Include="UnityEngine.UnityWebRequestAudioModule">
+			<HintPath>..\runemaster.bepinex.interops\libs\UnityEngine.UnityWebRequestAudioModule.dll</HintPath>
+			<Private>False</Private>
+		</Reference>
+		<Reference Include="UnityEngine.UnityWebRequestModule">
+			<HintPath>..\runemaster.bepinex.interops\libs\UnityEngine.UnityWebRequestModule.dll</HintPath>
+			<Private>False</Private>
+		</Reference>
+		<Reference Include="UnityEngine.UnityWebRequestTextureModule">
+			<HintPath>..\runemaster.bepinex.interops\libs\UnityEngine.UnityWebRequestTextureModule.dll</HintPath>
+			<Private>False</Private>
+		</Reference>
+		<Reference Include="UnityEngine.UnityWebRequestWWWModule">
+			<HintPath>..\runemaster.bepinex.interops\libs\UnityEngine.UnityWebRequestWWWModule.dll</HintPath>
+			<Private>False</Private>
+		</Reference>
+		<Reference Include="UnityEngine.VehiclesModule">
+			<HintPath>..\runemaster.bepinex.interops\libs\UnityEngine.VehiclesModule.dll</HintPath>
+			<Private>False</Private>
+		</Reference>
+		<Reference Include="UnityEngine.VFXModule">
+			<HintPath>..\runemaster.bepinex.interops\libs\UnityEngine.VFXModule.dll</HintPath>
+			<Private>False</Private>
+		</Reference>
+		<Reference Include="UnityEngine.VideoModule">
+			<HintPath>..\runemaster.bepinex.interops\libs\UnityEngine.VideoModule.dll</HintPath>
+			<Private>False</Private>
+		</Reference>
+		<Reference Include="UnityEngine.VirtualTexturingModule">
+			<HintPath>..\runemaster.bepinex.interops\libs\UnityEngine.VirtualTexturingModule.dll</HintPath>
+			<Private>False</Private>
+		</Reference>
+		<Reference Include="UnityEngine.VRModule">
+			<HintPath>..\runemaster.bepinex.interops\libs\UnityEngine.VRModule.dll</HintPath>
+			<Private>False</Private>
+		</Reference>
+		<Reference Include="UnityEngine.WindModule">
+			<HintPath>..\runemaster.bepinex.interops\libs\UnityEngine.WindModule.dll</HintPath>
+			<Private>False</Private>
+		</Reference>
+		<Reference Include="UnityEngine.XRModule">
+			<HintPath>..\runemaster.bepinex.interops\libs\UnityEngine.XRModule.dll</HintPath>
+			<Private>False</Private>
+		</Reference>
+		<Reference Include="VFXGraph.OutputEventHandlers">
+			<HintPath>..\runemaster.bepinex.interops\libs\VFXGraph.OutputEventHandlers.dll</HintPath>
+			<Private>False</Private>
+		</Reference>
+		<Reference Include="XNode">
+			<HintPath>..\runemaster.bepinex.interops\libs\XNode.dll</HintPath>
+			<Private>False</Private>
+		</Reference>
+	</ItemGroup>
+</Project>
