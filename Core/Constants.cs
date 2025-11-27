@@ -8,6 +8,17 @@ namespace eots.bepinex.mod.creative.Core
 {
     public class Constants
     {
+
+        public enum StatusEffectTypeEnum
+        {
+            Buff,
+            Debuff,
+            Cure,
+            GolemPerk,
+            Perk,
+            PetPerk
+        }
+
         // Enum of bad effects you want to block
         public enum Creative_BadStatusEffects
         {

@@ -46,7 +46,6 @@ namespace eots.bepinex.mod.creative.Patches
             {
                 var name = StatusEffectsHelper.SafeGetDisplayName(statusEffect.table);
 
-                StatusEffectsHelper.DescribeEffect(statusEffect);
             }
             else
             {

@@ -135,7 +135,7 @@ namespace eots.bepinex.mod.creative.Managers.Characters
             //SetPlayerEnergy(character, 200f); //energy regens, but leaving it for reference
             SetPlayerHealth(character, (character ?? Globals.Character)?.MaxHealth ?? 200f);
 
-            Plugin.Log.LogInfo("Refilled all survival stats to full.");
+            Plugin.Log.LogInfo($"Refilled all survival stats to full for {character.name}");
         }
     }
 }

@@ -8,6 +8,7 @@ using eots.bepinex.mod.creative.Helpers;
 using eots.bepinex.mod.creative.Managers;
 using eots.bepinex.mod.creative.Managers.Characters;
 using eots.bepinex.mod.creative.Patches;
+using eots.bepinex.mod.Managers.StatusEffects;
 using HarmonyLib;
 using HarmonyLib.Tools;
 using Il2CppInterop.Runtime.Injection;
@@ -37,6 +38,7 @@ namespace CreativeMode
 
             try { ApplyHarmonyPatches(); }
             catch (Exception ex) { Plugin.Log.LogError("ApplyHarmonyPatches failed: " + ex); }
+
         }
 
         /// <summary>

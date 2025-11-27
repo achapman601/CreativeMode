@@ -4,6 +4,7 @@ using eots.bepinex.mod.creative.Helpers;
 using eots.bepinex.mod.creative.Managers.Characters;
 using eots.bepinex.mod.Managers.StatusEffects;
 using Invector.vCharacterController;
+using SSSGame;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -17,30 +18,37 @@ namespace eots.bepinex.mod.creative.Managers.Inputs
     {
         public static void FKeyInputs()
         {
+            if (Input.GetKeyDown(KeyCode.F5))
+            {
+                var typeAssets = Resources.FindObjectsOfTypeAll<StatusEffectType>();
+                foreach (var t in typeAssets)
+                    Plugin.Log.LogInfo($"Found StatusEffectType: {t.name}");
+
+            }
+
             if (Input.GetKeyDown(KeyCode.F6))
             {
-                //StructureHelpers.GetClosestStructure(Globals.Character.transform);
-                //StructureHelpers.LogStorageDetailsOfClosestStructure(Globals.Character.transform);
-                var test = StatusEffectFactory.DiscoverAllAttributeConfigs();
+                Plugin.Log.LogInfo("GetKeyDown[KeyCode.F6]");
+                string statusEffectName = Constants.Creative_StatusEffectType.Effect_ShelteredCave.ToString();
+                StatusEffectsHelper.CreativeStatusEffect = StatusEffectFactory.CreateCreativeModeEffect();
             }
 
             if (Input.GetKeyDown(KeyCode.F7))
             {
                 Plugin.Log.LogInfo("GetKeyDown[KeyCode.F7]");
-                string statusEffectName = Constants.Creative_StatusEffectType.Effect_ShelteredCave.ToString();
-                StatusEffectsHelper.CreativeStatusEffect = StatusEffectFactory.CreateStatusEffectClone(statusEffectName);
+
+                //StructureHelpers.GetClosestStructure(Globals.Character.transform);
+                //StructureHelpers.LogStorageDetailsOfClosestStructure(Globals.Character.transform);
+                //var test = StatusEffectFactory.DiscoverAllAttributeConfigs();
+
+                StatusEffectsHelper.DumpCreativeStatusEffect();
             }
+
 
             if (Input.GetKeyDown(KeyCode.F8))
             {
                 Plugin.Log.LogInfo("GetKeyDown[KeyCode.F8]");
-                Plugin.Log.LogInfo("##############################################");
-                Plugin.Log.LogInfo("#######[ ApplyCreativeStatusEffect ]##########");
-                Plugin.Log.LogInfo("##############################################");
-
-                StatusEffectsHelper.ApplyCreativeStatusEffect(Globals.Character, 30f);
-                Plugin.Log.LogInfo("##############################################");
-                Plugin.Log.LogInfo("##############################################");
+                StatusEffectsHelper.ApplyCreativeStatusEffect(Globals.Character, 1200f);
 
             }
 

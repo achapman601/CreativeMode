@@ -22,10 +22,8 @@ namespace eots.bepinex.mod.Managers.StatusEffects
         // Convenience: dump the last intercepted effect
         public static void DumpCreativeStatusEffect()
         {
-            Plugin.Log.LogInfo("##############################################");
-            Plugin.Log.LogInfo("##############################################");
-            var dump = DescribeEffect(CreativeStatusEffect);
-            Plugin.Log.LogInfo(dump);
+            Plugin.Log.LogInfo("####### [DumpCreativeStatusEffect ] ##########");
+            DescribeEffect(CreativeStatusEffect);
             Plugin.Log.LogInfo("##############################################");
         }
 
@@ -38,99 +36,63 @@ namespace eots.bepinex.mod.Managers.StatusEffects
                 return;
             }
 
-            // Load all sprites once (e.g. at startup)
-            SpriteHelpers.LoadAllSprites();
-
-            // Fetch a sprite by name
-            //UIFlat_Icon_flower"
-            string iconName = "UIFlat_icon_house2";
-            var newIcon = SpriteHelpers.FetchSprite(iconName);
-
-            CreativeStatusEffect.table.icon = newIcon;
-            CreativeStatusEffect.table.iconColor = Color.green;
-            CreativeStatusEffect.table.textColor = Color.white;
-            CreativeStatusEffect.table.messageTextAdded = "Creative Rest applied!";
-            CreativeStatusEffect.table.messageTextRemoved = "Creative Rest removed!"; 
-            CreativeStatusEffect.table.localizedDescription = "In Creative Mode, you are free from all restrictions and can build without limits.";
-            CreativeStatusEffect.table.name = "Creative Mode";
-            CreativeStatusEffect.duration = 60f;
-
-
             var manager = character?.GetStatusEffectManager();
             if (manager == null)
             {
                 Plugin.Log.LogWarning("[StatusEffectApplyPostfix] Manager was null, skipping apply.");
                 return;
             }
+            CreativeStatusEffect.duration = duration;
+
             manager.Apply(CreativeStatusEffect);
             Plugin.Log.LogInfo($"Applied test effect: {CreativeStatusEffect.table.name}");
         }
 
-        // New helper: dump the full structure of a StatusEffect
-        public static string DescribeEffect(StatusEffect effect)
+        public static void DescribeEffect(StatusEffect effect)
         {
             if (effect == null)
-                return "Effect is null";
+                effect = StatusEffectsHelper.CreativeStatusEffect;
 
             var sb = new StringBuilder();
 
             sb.AppendLine("=== StatusEffect Dump ===");
-            sb.AppendLine($"Table: {effect.table}");
-            sb.AppendLine($"Duration: {effect.duration}");
-            sb.AppendLine($"Persistent: {effect.persistent}");
+            sb.AppendLine($"Duration: {effect?.duration}");
+            sb.AppendLine($"Persistent: {effect?.persistent}");
 
-            // If the table has metadata, print that too
-            if (effect.table != null)
+            if (effect?.table != null)
             {
+                var t = effect.table;
                 sb.AppendLine("--- Table Info ---");
-                sb.AppendLine($"ID: {effect.table.id}");
-                sb.AppendLine($"Name: {effect.table.localizedName}");
-                sb.AppendLine($"Description: {effect.table.localizedDescription}");
-                sb.AppendLine($"EffectType: {effect.table.effectType}");
-                sb.AppendLine($"MaxStacks: {effect.table.maxStacks}");
-                sb.AppendLine($"StackingBehaviour: {effect.table.stackingBehavior}");
-                sb.AppendLine($"Icon: {effect.table.icon}");
-                sb.AppendLine($"IconColor: {effect.table.iconColor}");
-                sb.AppendLine($"TextColor: {effect.table.textColor}");
-                sb.AppendLine($"UniqueNotification: {effect.table.uniqueNotification}");
-                sb.AppendLine($"MessageAdded: {effect.table.messageTextAdded}");
-                sb.AppendLine($"MessageRemoved: {effect.table.messageTextRemoved}");
-                sb.AppendLine($"DialogueAdded: {effect.table.dialogueAdded}");
-                sb.AppendLine($"DialogueRemoved: {effect.table.dialogueRemoved}");
-                sb.AppendLine($"FX Prefab: {effect.table.fxPrefab}");
-                sb.AppendLine($"Local FX Prefab: {effect.table.localFxPrefab}");
-                sb.AppendLine($"Root FX Prefab: {effect.table.rootFxPrefab}");
+                sb.AppendLine($"ID: {t.id}");
+                sb.AppendLine($"Name: {t.localizedName}");
+                sb.AppendLine($"Description: {t.localizedDescription}");
+                sb.AppendLine($"EffectType: {t.effectType}");
+                sb.AppendLine($"MaxStacks: {t.maxStacks}");
+                sb.AppendLine($"StackingBehaviour: {t.stackingBehavior}");
+                sb.AppendLine($"Icon: {t.icon}");
+                sb.AppendLine($"MessageAdded: {t.messageTextAdded}");
+                sb.AppendLine($"MessageRemoved: {t.messageTextRemoved}");
 
                 // Attributes
-                if (effect.table.attrElements != null)
+                if (t.attrElements != null)
                 {
                     sb.AppendLine("--- Attribute Elements ---");
-                    foreach (var attr in effect.table.attrElements)
+                    foreach (var attr in t.attrElements)
                     {
-                        sb.AppendLine($"Target: {attr.targetAttribute}, Modifier: {attr.modifier}");
-                    }
-                }
+                        var cfg = attr.targetAttribute as AttributeConfig;
+                        var mod = attr.modifier as AttributeModifier;
 
-                if (effect.table.vattrElements != null)
-                {
-                    sb.AppendLine("--- Variable Attribute Elements ---");
-                    foreach (var vattr in effect.table.vattrElements)
-                    {
-                        sb.AppendLine($"Target: {vattr.targetAttribute}, Modifier: {vattr.modifier}");
-                    }
-                }
+                        string attrName = cfg != null ? cfg.localizedName : "(null)";
+                        int attrId = cfg != null ? cfg.attributeId : -1;
+                        float value = mod != null ? mod.Value : 0f;
+                        var op = mod != null ? mod.Operation : ModifierOperation.ADD;
 
-                if (effect.table.CureList != null)
-                {
-                    sb.AppendLine("--- Cure List ---");
-                    foreach (var cure in effect.table.CureList)
-                    {
-                        sb.AppendLine($"Cures: {cure.localizedName}");
+                        sb.AppendLine($"Target: {attrName} (ID {attrId}), Modifier: {value} ({op})");
                     }
                 }
             }
 
-            return sb.ToString();
+            Plugin.Log.LogInfo(sb.ToString());
         }
 
 
@@ -382,6 +344,7 @@ namespace eots.bepinex.mod.Managers.StatusEffects
                 var list = assets.Select(a => a.TryCast<StatusEffectModifierTable>())
                                  .Where(b => b != null)
                                  .ToList();
+
                 return list;
             }
             catch (Exception ex)
