@@ -10,14 +10,14 @@ namespace eots.bepinex.mod.creative.Helpers
     {
         public static void LogStorageDetailsOfClosestStructure(Transform playerTransform, float maxDistance = 30.48f)
         {
-            var target = GetClosestStructure(playerTransform, maxDistance);
-            if (target == null)
+            var targets = GetClosestStructures(playerTransform, maxDistance);
+            if (targets.Count == 0)
             {
                 Plugin.Log.LogInfo("No structure found within range.");
                 return;
             }
 
-            var storageSerializables = target.GetAllStorageSerializables();
+            var storageSerializables = targets[0].GetAllStorageSerializables();
             Plugin.Log.LogInfo($"-- StorageSerializables ({storageSerializables?.Count ?? 0}) --");
 
             int index = 0;
@@ -39,10 +39,10 @@ namespace eots.bepinex.mod.creative.Helpers
             }
         }
 
-        public static Structure GetClosestStructure(Transform playerTransform, float maxDistance = 30.48f)
+        public static List<Structure> GetClosestStructures(Transform playerTransform, float maxDistance = 10.0f)
         {
             Structure[] allStructures = GameObject.FindObjectsOfType<Structure>();
-            Structure closest = null;
+            List<Structure> closestStructures = new List<Structure>();
             float closestDist = float.MaxValue;
 
             foreach (var s in allStructures)
@@ -53,12 +53,12 @@ namespace eots.bepinex.mod.creative.Helpers
                 if (dist < closestDist && dist <= maxDistance)
                 {
                     closestDist = dist;
-                    closest = s;
+                    closestStructures.Add(s);
                 }
-                Plugin.Log.LogInfo($"Structure '{s.name}' at distance {dist:F2} meters.");
+                //Plugin.Log.LogInfo($"Structure '{s.name}' at distance {dist:F2} meters.");
             }
 
-            return closest;
+            return closestStructures;
         }
     }
 }

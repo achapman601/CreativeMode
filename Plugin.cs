@@ -48,8 +48,9 @@ namespace CreativeMode
         private static void InjectHelperClasses()
         {
             ClassInjector.RegisterTypeInIl2Cpp<EOTS_InputManager>();
-            ClassInjector.RegisterTypeInIl2Cpp<MapRevealFairy>();
             ClassInjector.RegisterTypeInIl2Cpp<Creative_StatusEffectsManager>();
+            ClassInjector.RegisterTypeInIl2Cpp<SceneWatcherManager>();
+            ClassInjector.RegisterTypeInIl2Cpp<MapRevealFairy>();
 
         }
 

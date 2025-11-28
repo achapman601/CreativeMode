@@ -14,15 +14,17 @@ using UnityEngine;
 
 namespace eots.bepinex.mod.creative.Managers.Inputs
 {
-   internal static class InputHelpers
+    internal static class InputHelpers
     {
         public static void FKeyInputs()
         {
             if (Input.GetKeyDown(KeyCode.F5))
             {
-                var typeAssets = Resources.FindObjectsOfTypeAll<StatusEffectType>();
-                foreach (var t in typeAssets)
-                    Plugin.Log.LogInfo($"Found StatusEffectType: {t.name}");
+                CharacterFinder.ForEach(c =>
+                {
+                    StatusEffectsHelper.ApplyCreativeStatusEffect(c, 36000f);
+                });
+
 
             }
 
@@ -37,11 +39,26 @@ namespace eots.bepinex.mod.creative.Managers.Inputs
             {
                 Plugin.Log.LogInfo("GetKeyDown[KeyCode.F7]");
 
-                //StructureHelpers.GetClosestStructure(Globals.Character.transform);
+                var closestStructures = StructureHelpers.GetClosestStructures(Globals.Character.transform);
+
+                if (closestStructures != null && closestStructures.Count > 0    )
+                {
+                    foreach (var closestStructure in closestStructures)
+                    {
+                        if (closestStructure.name.Contains("Hearthstone"))
+                        {
+                            Plugin.Log.LogInfo("Found HearthstoneCore structure nearby.");
+                        }
+                        else
+                        {
+                            Plugin.Log.LogInfo("Closest structure is not a HearthstoneCore.");
+                        }
+                    }
+                }
                 //StructureHelpers.LogStorageDetailsOfClosestStructure(Globals.Character.transform);
                 //var test = StatusEffectFactory.DiscoverAllAttributeConfigs();
+                //StatusEffectsHelper.DumpCreativeStatusEffect();
 
-                StatusEffectsHelper.DumpCreativeStatusEffect();
             }
 
 
@@ -56,7 +73,7 @@ namespace eots.bepinex.mod.creative.Managers.Inputs
             {
                 //GameMapHelpers.LaunchAFairy(Globals.Character.transform);
                 GameMapHelpers.LaunchAFairyRingSet(Globals.Character.transform, 2);
-                
+
             }
 
             if (Input.GetKeyDown(KeyCode.F10))

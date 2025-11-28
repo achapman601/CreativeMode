@@ -1,5 +1,6 @@
 ﻿using CreativeMode;
 using eots.bepinex.mod.creative.Core;
+using eots.bepinex.mod.creative.Managers;
 using eots.bepinex.mod.Managers.StatusEffects;
 using HarmonyLib;
 using SSSGame;
@@ -17,7 +18,7 @@ namespace eots.bepinex.mod.creative.Patches
     [HarmonyPatch(typeof(StatusEffectManager))]
     public class StatusEffectPatches
     {
-        
+
 
         [HarmonyPrefix]
         [HarmonyPatch(typeof(StatusEffectManager), nameof(StatusEffectManager.Apply))]
@@ -28,31 +29,50 @@ namespace eots.bepinex.mod.creative.Patches
 
             string effectName = statusEffect.table.ToString().Split(' ')[0];
 
-            if (Enum.TryParse(effectName, out Creative_BadStatusEffects badEffect))
+            // Compare against config list
+            if (PluginSettingsManager.BadEffects.Value.Contains(effectName))
             {
-                Plugin.Log.LogInfo($"[StatusEffectPrefix]Blocked bad effect: {badEffect}");
-                return false;
+                Plugin.Log.LogInfo($"[StatusEffectPrefix] Blocked bad effect: {effectName}");
+                return false; // block
             }
 
             return true; // allow normal Apply
         }
 
 
+
         [HarmonyPostfix]
         [HarmonyPatch(typeof(StatusEffectManager), nameof(StatusEffectManager.Apply))]
         static void ApplyPostfix(StatusEffect statusEffect)
         {
-            if (statusEffect != null)
+            if (statusEffect == null)
             {
-                var name = StatusEffectsHelper.SafeGetDisplayName(statusEffect.table);
-
-            }
-            else
-            {
-                Plugin.Log.LogInfo("[StatusEffectApplyPostfix] StatusEffect was null");         
+                Plugin.Log.LogInfo("[StatusEffectApplyPostfix] StatusEffect was null");
+                return;
             }
 
+            var table = statusEffect.table;
+            if (table == null)
+            {
+                Plugin.Log.LogWarning("[StatusEffectApplyPostfix] StatusEffect had no table.");
+                return;
+            }
 
+            var displayName = StatusEffectsHelper.SafeGetDisplayName(table);
+            Plugin.Log.LogInfo($"[StatusEffectApplyPostfix] Applied status effect: {table.name} ({displayName})");
+
+            // Optionally dump attributes for debugging
+            //if (table.attrElements != null && table.attrElements.Count > 0)
+            //{
+            //    foreach (var el in table.attrElements)
+            //    {
+            //        if (el?.targetAttribute != null)
+            //        {
+            //            float value = el.modifier?.Value ?? 0f;
+            //            Plugin.Log.LogInfo($"   - {el.targetAttribute.GetName()} = {value}");
+            //        }
+            //    }
+            //}
         }
 
 

@@ -1,6 +1,7 @@
 ﻿using CreativeMode;
 using eots.bepinex.mod.creative.Core;
 using eots.bepinex.mod.creative.Helpers;
+using eots.bepinex.mod.creative.Managers;
 using HarmonyLib;
 using SandSailorStudio.Inventory;
 using SSSGame;
@@ -107,11 +108,12 @@ namespace eots.bepinex.mod.creative.Patches
         public static void Postfix(StorageInteraction __instance, InteractionSession session)
         {
             var rootGo = __instance.gameObject;
+                Plugin.Log.LogInfo($"[StorageInteraction] Interacting with: {rootGo?.name}");
             if (rootGo == null
                 || (!rootGo.name.Contains("Menu/Deposit/ActivationInteraction")
                     && !rootGo.name.Contains("StorageJotun")))
             {
-                Plugin.Log.LogInfo($"[Patch] Skipping non-OdinStone panel: {rootGo?.name}");
+                Plugin.Log.LogInfo($"[StorageInteraction] Skipping non-OdinStone panel: {rootGo?.name}");
                 return;
             }
 
@@ -125,6 +127,12 @@ namespace eots.bepinex.mod.creative.Patches
                 Plugin.Log.LogInfo($"Component type: {comp.GetType().FullName}, GO={comp.gameObject.name}");
             }
 
+
+            if(PluginSettingsManager.Toggle_AutoFillOdinStone.Value == false)
+            {
+                Plugin.Log.LogInfo($"[Patch] Auto-fill Odin Stone is disabled in config.");
+                return;
+            }
 
             var container = __instance.Container;
             if (container == null) return;
@@ -156,30 +164,30 @@ namespace eots.bepinex.mod.creative.Patches
                 Plugin.Log.LogInfo($"[Patch] EyeOfOdin topped up to 5 (existing={existingEye}).");
             }
 
-            // Jotun Glass Shards normalize to 5 stacks of 30
-            ItemInfo shardInfo = itemInfoSO.GetValueOrDefault("Item_Magic_JotunGlassShards");
-            if (shardInfo != null)
-            {
-                // Remove existing shards if needed
-                var shardItems = new Il2CppSystem.Collections.Generic.List<Item>();
-                container.GetItemsToList(shardItems);
-                if (shardItems.Count < 150)
-                {
-                    foreach (var it in shardItems)
-                        if (it.info == shardInfo)
-                            container.RemoveItem(it, it.count);
+            //// Jotun Glass Shards normalize to 5 stacks of 30
+            //ItemInfo shardInfo = itemInfoSO.GetValueOrDefault("Item_Magic_JotunGlassShards");
+            //if (shardInfo != null)
+            //{
+            //    // Remove existing shards if needed
+            //    var shardItems = new Il2CppSystem.Collections.Generic.List<Item>();
+            //    container.GetItemsToList(shardItems);
+            //    if (shardItems.Count < 150)
+            //    {
+            //        foreach (var it in shardItems)
+            //            if (it.info == shardInfo)
+            //                container.RemoveItem(it, it.count);
 
-                    // Add back 5 stacks of 30
-                    for (int i = 0; i < 5; i++)
-                    {
-                        var newItem = shardInfo.CreateItem();
-                        container.AddItem(newItem, 10);
-                        container.OnItemCountChanged?.Invoke(newItem);
-                    }
-                }
+            //        // Add back 5 stacks of 30
+            //        for (int i = 0; i < 5; i++)
+            //        {
+            //            var newItem = shardInfo.CreateItem();
+            //            container.AddItem(newItem, 30);
+            //            container.OnItemCountChanged?.Invoke(newItem);
+            //        }
+            //    }
 
-                Plugin.Log.LogInfo("[Patch] JotunGlassShards normalized to 5 stacks of 30 (150 total).");
-            }
+            //    Plugin.Log.LogInfo("[Patch] JotunGlassShards normalized to 5 stacks of 30 (150 total).");
+            //}
 
             Plugin.Log.LogInfo($"[Patch] Scanning UI under StorageInteraction root: {rootGo.name}");
 
