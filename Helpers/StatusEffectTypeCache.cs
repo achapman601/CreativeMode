@@ -32,7 +32,7 @@ namespace eots.bepinex.mod.creative.Helpers
                     if (!_cache.ContainsKey(enumVal))
                     {
                         _cache[enumVal] = t;
-                        Plugin.Log.LogInfo($"[StatusEffectTypeCache] Cached {enumVal} -> {t.name}");
+                        //Plugin.Log.LogInfo($"[StatusEffectTypeCache] Cached {enumVal} -> {t.name}");
                     }
                 }
                 else

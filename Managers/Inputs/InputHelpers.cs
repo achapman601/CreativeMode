@@ -5,6 +5,7 @@ using eots.bepinex.mod.creative.Managers.Characters;
 using eots.bepinex.mod.Managers.StatusEffects;
 using Invector.vCharacterController;
 using SSSGame;
+using SSSGame.Network;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -25,43 +26,29 @@ namespace eots.bepinex.mod.creative.Managers.Inputs
                     StatusEffectsHelper.ApplyCreativeStatusEffect(c, 36000f);
                 });
 
-
             }
+            //Plugin.Log.LogInfo("GetKeyDown[KeyCode.F6]");
+            //string statusEffectName = Constants.Creative_StatusEffectType.Effect_ShelteredCave.ToString();
+            //StatusEffectsHelper.CreativeStatusEffect = StatusEffectFactory.CreateCreativeModeEffect();
 
             if (Input.GetKeyDown(KeyCode.F6))
             {
-                Plugin.Log.LogInfo("GetKeyDown[KeyCode.F6]");
-                string statusEffectName = Constants.Creative_StatusEffectType.Effect_ShelteredCave.ToString();
-                StatusEffectsHelper.CreativeStatusEffect = StatusEffectFactory.CreateCreativeModeEffect();
+                var buildSite = BuildSiteHelpers.FindNearbyBuildSite(Globals.Character.transform);
+                BuildSiteHelpers.SimulateHammerBuild(buildSite);
             }
 
             if (Input.GetKeyDown(KeyCode.F7))
             {
-                Plugin.Log.LogInfo("GetKeyDown[KeyCode.F7]");
+                var buildSite = BuildSiteHelpers.FindNearbyBuildSite(Globals.Character.transform);
+                if (buildSite == null) return;
 
-                var closestStructures = StructureHelpers.GetClosestStructures(Globals.Character.transform);
+                int currentLayer = buildSite.GetCurrentLayerIndex();
+                Plugin.Log.LogInfo($"[HOTKEY] Forcing build completion at layer {currentLayer}");
 
-                if (closestStructures != null && closestStructures.Count > 0    )
-                {
-                    foreach (var closestStructure in closestStructures)
-                    {
-                        if (closestStructure.name.Contains("Hearthstone"))
-                        {
-                            Plugin.Log.LogInfo("Found HearthstoneCore structure nearby.");
-                        }
-                        else
-                        {
-                            Plugin.Log.LogInfo("Closest structure is not a HearthstoneCore.");
-                        }
-                    }
-                }
-                //StructureHelpers.LogStorageDetailsOfClosestStructure(Globals.Character.transform);
-                //var test = StatusEffectFactory.DiscoverAllAttributeConfigs();
-                //StatusEffectsHelper.DumpCreativeStatusEffect();
-
+                // Instantly finish the build
+                buildSite.FinishBuild();
             }
-
-
+      
             if (Input.GetKeyDown(KeyCode.F8))
             {
                 Plugin.Log.LogInfo("GetKeyDown[KeyCode.F8]");
@@ -71,13 +58,15 @@ namespace eots.bepinex.mod.creative.Managers.Inputs
 
             if (Input.GetKeyDown(KeyCode.F9))
             {
-                //GameMapHelpers.LaunchAFairy(Globals.Character.transform);
-                GameMapHelpers.LaunchAFairyRingSet(Globals.Character.transform, 2);
-
+                // Spawns 10 fairies, 10 units apart, orbiting in 30s, no waypoints
+                GameMapHelpers.LaunchAFairyRingSet(Globals.Character.transform,rings: 20,radiusStep: 40f,orbitTime: 60f);
             }
 
             if (Input.GetKeyDown(KeyCode.F10))
                 CharacterSurvivalHelper.RefillAll();
         }
+
+
+
     }
 }

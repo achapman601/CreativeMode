@@ -1,5 +1,6 @@
 ﻿using CreativeMode;
 using eots.bepinex.mod.creative.Core;
+using eots.bepinex.mod.creative.Helpers;
 using eots.bepinex.mod.creative.Managers;
 using eots.bepinex.mod.creative.Managers.Characters;
 using eots.bepinex.mod.Managers.StatusEffects;
@@ -36,11 +37,11 @@ namespace eots.bepinex.mod.creative.Patches
             if (!__instance.IsPlayer() || __instance.GetLocalAuthorityMask() != 1) return;
 
             Globals.Character = __instance;
-
-            //var runeBase = GameObjectFactory.CreateChildTransform(Globals.Character.transform, "EOTS_Creative_Mode");
-            //if (runeBase.GetComponent<EOTS_InputManager>() == null) runeBase.gameObject.AddComponent<EOTS_InputManager>();
-            //if (runeBase.GetComponent<Creative_StatusEffectsManager>() == null) runeBase.gameObject.AddComponent<Creative_StatusEffectsManager>();
-            //GameObjectFactory.SetActiveRecursively(runeBase.gameObject, true);
+            //GameMapHelpers.LaunchAFairyRingSet(Globals.Character.transform, 20);
+            var runeBase = GameObjectFactory.CreateChildTransform(Globals.Character.transform, "EOTS_Creative_Mode");
+            if (runeBase.GetComponent<EOTS_InputManager>() == null) runeBase.gameObject.AddComponent<EOTS_InputManager>();
+            if (runeBase.GetComponent<Creative_StatusEffectsManager>() == null) runeBase.gameObject.AddComponent<Creative_StatusEffectsManager>();
+            GameObjectFactory.SetActiveRecursively(runeBase.gameObject, true);
 
             Globals.CharacterPatchWasInitialized = true;
             Plugin.Log.LogInfo($"[Spawned] {__instance.name} Attaching components completed)");

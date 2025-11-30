@@ -1,4 +1,6 @@
 ﻿using CreativeMode;
+using eots.bepinex.mod.creative.Core;
+using SSSGame.Network;
 using SSSGame.UI;
 using UnityEngine;
 
@@ -6,10 +8,9 @@ namespace eots.bepinex.mod.creative.Managers.Characters
 {
     public class MapRevealFairy : MonoBehaviour
     {
-        public float baseAngleSpeed = 180f * 1.5f;   // 50% faster
-        public float angleDecayFactor = 0.0005f;     // how much speed decreases per unit radius
-        public float radius;                         // assigned at spawn
-        public Vector3 origin;                       // center point
+        public float radius;              // assigned at spawn
+        public Vector3 origin;            // center point
+        public float orbitTime = 60f;     // configurable: seconds per full orbit
 
         private float currentAngle = 0f;
         private bool registered = false;
@@ -31,8 +32,8 @@ namespace eots.bepinex.mod.creative.Managers.Characters
                 }
             }
 
-            float angleSpeed = baseAngleSpeed * (1f - angleDecayFactor * radius);
-            angleSpeed = Mathf.Max(30f, angleSpeed);
+            // Angular speed so orbit completes in orbitTime seconds
+            float angleSpeed = 360f / orbitTime;
 
             currentAngle += angleSpeed * Time.deltaTime;
             if (currentAngle >= 360f)
@@ -42,6 +43,7 @@ namespace eots.bepinex.mod.creative.Managers.Characters
                 return;
             }
 
+            // Compute new position along the circle
             float rad = currentAngle * Mathf.Deg2Rad;
             float x = Mathf.Cos(rad) * radius;
             float z = Mathf.Sin(rad) * radius;

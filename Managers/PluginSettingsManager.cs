@@ -14,6 +14,7 @@ namespace eots.bepinex.mod.creative.Managers
         public static ConfigEntry<bool> Toggle_FreeBuild;
         public static ConfigEntry<bool> Toggle_GodMode;
         public static ConfigEntry<bool> Toggle_AutoFillOdinStone;
+        public static ConfigEntry<bool> Toggle_RevealMap;
 
         // ----------------------------------------
         // Creative Buff
@@ -174,6 +175,7 @@ namespace eots.bepinex.mod.creative.Managers
             Toggle_ApplyCreativeBuffToVillagers = config.Bind("01_Creative", "ApplyCreativeBuffToVillagers", false, "Toggle applying creative buff to villagers");
 
             Toggle_FreeBuild = config.Bind("02_Features", "FreeBuild", false, "Allow Free Building");
+            Toggle_RevealMap = config.Bind("02_Features", "RevealMap", false, "Sends out Explorers to Reveal the map");
             Toggle_GodMode = config.Bind("02_Features", "God Mode", false, "Enable God Mode (No Damage, Infinite Stamina)");
             Toggle_AutoFillOdinStone = config.Bind("02_Features", "AutoFillOdinStone", false, "Automatically re-fill Odin Stone with blood");
             Toggle_PreventBadStatusEffects = config.Bind("02_Features", "PreventBadStatusEffects", false, "Toggle preventing bad status effects");

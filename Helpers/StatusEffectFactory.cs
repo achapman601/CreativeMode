@@ -184,7 +184,7 @@ public static class StatusEffectFactory
             // Skip sentinel values
             if (Math.Abs(value - (-1f)) < float.Epsilon)
             {
-                Plugin.Log.LogInfo($"[StatusEffectFactory] Skipped attribute {id} because value = -1f");
+                //Plugin.Log.LogInfo($"[StatusEffectFactory] Skipped attribute {id} because value = -1f");
                 continue;
             }
 

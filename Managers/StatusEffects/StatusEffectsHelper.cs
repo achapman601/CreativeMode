@@ -44,7 +44,6 @@ namespace eots.bepinex.mod.Managers.StatusEffects
 
             CreativeStatusEffect.duration = duration;
             manager.Apply(CreativeStatusEffect);
-            Plugin.Log.LogInfo($"Applied test effect: {CreativeStatusEffect.table.name}");
         }
 
         // Describe an effect in detail

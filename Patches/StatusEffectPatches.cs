@@ -54,12 +54,12 @@ namespace eots.bepinex.mod.creative.Patches
             var table = statusEffect.table;
             if (table == null)
             {
-                Plugin.Log.LogWarning("[StatusEffectApplyPostfix] StatusEffect had no table.");
+                //Plugin.Log.LogWarning("[StatusEffectApplyPostfix] StatusEffect had no table.");
                 return;
             }
 
             var displayName = StatusEffectsHelper.SafeGetDisplayName(table);
-            Plugin.Log.LogInfo($"[StatusEffectApplyPostfix] Applied status effect: {table.name} ({displayName})");
+            //Plugin.Log.LogInfo($"[StatusEffectApplyPostfix] Applied status effect: {table.name} ({displayName})");
 
             // Optionally dump attributes for debugging
             //if (table.attrElements != null && table.attrElements.Count > 0)

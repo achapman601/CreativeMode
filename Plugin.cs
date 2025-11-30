@@ -74,11 +74,13 @@ namespace CreativeMode
             Harmony.CreateAndPatchAll(typeof(CreativeModePatches));
             Harmony.CreateAndPatchAll(typeof(StorageInteractionPatch));
             Harmony.CreateAndPatchAll(typeof(StatusEffectPatches));
+            Harmony.CreateAndPatchAll(typeof(MapMenuPatch));
 
             //Harmony.CreateAndPatchAll(typeof(UIGameMapManagerPatch));
             //Harmony.CreateAndPatchAll(typeof(StorageInteraction_Start_Patch));
 
-
+            //Experimental Patches
+            Harmony.CreateAndPatchAll(typeof(NetworkHittablePatch));
             //TODO - Add options later. for now everything is on.
             //TryPatch(typeof(SettingsMenuPatchV2));
 

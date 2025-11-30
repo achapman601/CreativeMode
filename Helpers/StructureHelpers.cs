@@ -37,8 +37,12 @@ namespace eots.bepinex.mod.creative.Helpers
                     catch { }
                 }
             }
+
         }
 
+     
+
+   
         public static List<Structure> GetClosestStructures(Transform playerTransform, float maxDistance = 10.0f)
         {
             Structure[] allStructures = GameObject.FindObjectsOfType<Structure>();
