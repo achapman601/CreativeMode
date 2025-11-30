@@ -59,7 +59,7 @@ namespace eots.bepinex.mod.creative.Managers.Inputs
             if (Input.GetKeyDown(KeyCode.F9))
             {
                 // Spawns 10 fairies, 10 units apart, orbiting in 30s, no waypoints
-                GameMapHelpers.LaunchAFairyRingSet(Globals.Character.transform,rings: 20,radiusStep: 40f,orbitTime: 60f);
+                GameMapHelpers.LaunchAFairyRingSet(Globals.Character.transform,rings: 18,radiusStep: 40f,orbitTime: 230f);
             }
 
             if (Input.GetKeyDown(KeyCode.F10))

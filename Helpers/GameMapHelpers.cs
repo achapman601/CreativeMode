@@ -25,8 +25,6 @@ namespace eots.bepinex.mod.creative.Helpers
                 Plugin.Log.LogWarning("[GameMapHelpers] No UIGameMapManager found. Cannot register explorers.");
                 return;
             }
-
-            // No clamp: spawn exactly 'rings' fairies
             for (int i = 1; i <= rings; i++)
             {
                 float radius = i * radiusStep;
@@ -36,12 +34,13 @@ namespace eots.bepinex.mod.creative.Helpers
 
                 fairy.origin = center.position;
                 fairy.radius = radius;
-                fairy.orbitTime = orbitTime;   // configurable orbit time
+                fairy.orbitTime = orbitTime;
 
-                fairyObj.transform.position = center.position + new Vector3(radius, 0f, 0f);
+                // Start north (+Z axis)
+                fairyObj.transform.position = center.position + new Vector3(0f, 0f, radius);
 
                 mapManager.RegisterExplorer(fairyObj.transform);
-                Plugin.Log.LogInfo($"[CharacterPatch] Explorer registered: MapRevealFairy ring {i} at radius {radius}");
+                Plugin.Log.LogInfo($"Explorer registered: MapRevealFairy ring {i} at radius {radius}");
             }
         }
     }
