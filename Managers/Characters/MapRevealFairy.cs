@@ -2,9 +2,8 @@
 using eots.bepinex.mod.creative.Core;
 using SSSGame.Network;
 using SSSGame.UI;
+using System.Reflection;
 using UnityEngine;
-using UnityEngine.VFX;
-using Random = UnityEngine.Random;
 
 namespace eots.bepinex.mod.creative.Managers.Characters
 {
@@ -12,43 +11,28 @@ namespace eots.bepinex.mod.creative.Managers.Characters
     {
         public float radius;
         public Vector3 origin;
-        public float orbitTime = 60f;
+        public float orbitTime = 20f;
+        public float startAngleDeg = 90f;
+        public bool addMarker = true;
 
-        private float currentAngle = 90f;   // start facing north (+Z axis)
-        private bool registered = false;
-
+        private bool registered;
         private PlayerWaypoint fairyWaypoint;
-
-        // Noise parameters (unique per fairy)
-        private float noiseSeed;
-        private float noiseStrength;
-        private float noiseFrequency;
 
         void Start()
         {
-            Plugin.Log.LogInfo($"[MapRevealFairy] Starting circle at radius {radius} from {origin}...");
-
-            // Randomize noise per fairy
-            noiseSeed = Random.Range(0f, 1000f);
-            noiseStrength = Random.Range(2f, 6f);
-            noiseFrequency = Random.Range(1f, 3f);
-
-            // Instantiate waypoint prefab
-            if (Globals.waypointPrefab != null)
+            if (addMarker && Globals.waypointPrefab != null)
             {
                 fairyWaypoint = GameObject.Instantiate(Globals.waypointPrefab);
-
-                if (fairyWaypoint.waypointVFX != null)
-                    fairyWaypoint.waypointVFX.SetVector4("Color", Color.green);
-
                 if (fairyWaypoint._worldObjectiveMarker != null)
                 {
                     fairyWaypoint._worldObjectiveMarker.CustomName = "Fairy";
                     fairyWaypoint._worldObjectiveMarker.color = Color.green;
                 }
-
-                fairyWaypoint.gameObject.transform.position = origin;
             }
+
+            Vector3 initialPos = origin + (radius > 0f ? new Vector3(0f, 0f, radius) : Vector3.zero);
+            transform.position = initialPos;
+            if (fairyWaypoint != null) fairyWaypoint.gameObject.transform.position = initialPos;
         }
 
         void Update()
@@ -60,33 +44,53 @@ namespace eots.bepinex.mod.creative.Managers.Characters
                 {
                     mapManager.RegisterExplorer(transform);
                     registered = true;
+
+
+                    //      typeof(UIGameMapManager)
+                    //.GetMethod("_Ping", BindingFlags.NonPublic | BindingFlags.Instance)
+                    //?.Invoke(mapManager, new object[] { transform.position });
                 }
             }
 
-            float angleSpeed = 360f / orbitTime;
-            currentAngle += angleSpeed * Time.deltaTime;
-
-            if (currentAngle >= 360f)
+            if (orbitTime <= 0f || radius <= 0f)
             {
-                Plugin.Log.LogInfo($"[MapRevealFairy] Completed circle at radius {radius}. Destroying fairy.");
-                if (fairyWaypoint != null) Destroy(fairyWaypoint.gameObject);
-                Destroy(gameObject);
+                if (fairyWaypoint != null) fairyWaypoint.gameObject.transform.position = transform.position;
                 return;
             }
 
-            float rad = currentAngle * Mathf.Deg2Rad;
+            float angleSpeed = 360f / orbitTime;
+            float angle = startAngleDeg + angleSpeed * Time.time;
+            float rad = angle * Mathf.Deg2Rad;
+
             float x = Mathf.Cos(rad) * radius;
             float z = Mathf.Sin(rad) * radius;
 
-            // Add random zig-zag noise
-            x += Mathf.Sin(Time.time * noiseFrequency + noiseSeed) * noiseStrength;
-            z += Mathf.Cos(Time.time * noiseFrequency + noiseSeed) * noiseStrength;
-
             Vector3 newPos = origin + new Vector3(x, 0f, z);
             transform.position = newPos;
+            if (fairyWaypoint != null) fairyWaypoint.gameObject.transform.position = newPos;
+        }
+
+        public static void Ping(UIGameMapManager manager, Vector2 pos)
+        {
+            var method = typeof(UIGameMapManager)
+                .GetMethod("_Ping", BindingFlags.NonPublic | BindingFlags.Instance);
+
+            method?.Invoke(manager, new object[] { pos });
+        }
+
+
+        void OnDestroy()
+        {
+            var mapManager = GameObject.FindObjectOfType<UIGameMapManager>();
+            if (mapManager != null)
+            {
+                mapManager.UnregisterExplorer(transform);
+            }
 
             if (fairyWaypoint != null)
-                fairyWaypoint.gameObject.transform.position = newPos;
+            {
+                Destroy(fairyWaypoint.gameObject);
+            }
         }
     }
 }

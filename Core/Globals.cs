@@ -13,8 +13,12 @@ namespace eots.bepinex.mod.creative.Core
         public static bool CharacterPatchWasInitialized = false;
 
         public static Character Character;
+        public static CoroutineHelper coroutineHelper;
 
         public static string XMLExportDirectory { get; internal set; }
         public static PlayerWaypoint waypointPrefab { get; internal set; }
+
+        public static Action OnMainMenu;
+
     }
 }

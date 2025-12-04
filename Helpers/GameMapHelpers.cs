@@ -2,16 +2,13 @@
 using eots.bepinex.mod.creative.Managers.Characters;
 using SSSGame.UI;
 using UnityEngine;
+using Object = UnityEngine.Object;
 
 namespace eots.bepinex.mod.creative.Helpers
 {
     public class GameMapHelpers
     {
-        public static void LaunchAFairyRingSet(
-            Transform center,
-            int rings = 5,
-            float radiusStep = 200f,
-            float orbitTime = 60f)
+        public static void LaunchAFairyRingSet(Transform center, int rings = 5, float radiusStep = 200f, float orbitTime = 60f)
         {
             if (center == null)
             {
@@ -25,6 +22,7 @@ namespace eots.bepinex.mod.creative.Helpers
                 Plugin.Log.LogWarning("[GameMapHelpers] No UIGameMapManager found. Cannot register explorers.");
                 return;
             }
+
             for (int i = 1; i <= rings; i++)
             {
                 float radius = i * radiusStep;
@@ -36,12 +34,13 @@ namespace eots.bepinex.mod.creative.Helpers
                 fairy.radius = radius;
                 fairy.orbitTime = orbitTime;
 
-                // Start north (+Z axis)
-                fairyObj.transform.position = center.position + new Vector3(0f, 0f, radius);
+                // Place fairy at the center initially; it will clear outward itself
+                fairyObj.transform.position = center.position;
 
                 mapManager.RegisterExplorer(fairyObj.transform);
                 Plugin.Log.LogInfo($"Explorer registered: MapRevealFairy ring {i} at radius {radius}");
             }
         }
+
     }
 }

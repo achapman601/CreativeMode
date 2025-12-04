@@ -4,6 +4,7 @@ using BepInEx.Unity.IL2CPP;
 using CreativeMode.Patches;
 using eots.bepinex.mod;
 using eots.bepinex.mod.Core;
+using eots.bepinex.mod.creative.Core;
 using eots.bepinex.mod.creative.Helpers;
 using eots.bepinex.mod.creative.Managers;
 using eots.bepinex.mod.creative.Managers.Characters;
@@ -47,10 +48,12 @@ namespace CreativeMode
         /// </summary>
         private static void InjectHelperClasses()
         {
+            ClassInjector.RegisterTypeInIl2Cpp<CoroutineHelper>();
             ClassInjector.RegisterTypeInIl2Cpp<EOTS_InputManager>();
             ClassInjector.RegisterTypeInIl2Cpp<Creative_StatusEffectsManager>();
             ClassInjector.RegisterTypeInIl2Cpp<SceneWatcherManager>();
             ClassInjector.RegisterTypeInIl2Cpp<MapRevealFairy>();
+            ClassInjector.RegisterTypeInIl2Cpp<SpawnerSpatialFilter.BatchRunner>();
 
         }
 
@@ -75,12 +78,13 @@ namespace CreativeMode
             Harmony.CreateAndPatchAll(typeof(StorageInteractionPatch));
             Harmony.CreateAndPatchAll(typeof(StatusEffectPatches));
             Harmony.CreateAndPatchAll(typeof(MapMenuPatch));
+            Harmony.CreateAndPatchAll(typeof(MainMenuPatch));
 
-            //Harmony.CreateAndPatchAll(typeof(UIGameMapManagerPatch));
+            Harmony.CreateAndPatchAll(typeof(UIGameMapManagerPatch));
             //Harmony.CreateAndPatchAll(typeof(StorageInteraction_Start_Patch));
 
             //Experimental Patches
-            Harmony.CreateAndPatchAll(typeof(NetworkHittablePatch));
+            //Harmony.CreateAndPatchAll(typeof(NetworkHittablePatch));
             //TODO - Add options later. for now everything is on.
             //TryPatch(typeof(SettingsMenuPatchV2));
 

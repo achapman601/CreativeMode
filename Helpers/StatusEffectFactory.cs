@@ -17,7 +17,7 @@ public static class StatusEffectFactory
 
     public static StatusEffect CreateCreativeModeEffect()
     {
-        Plugin.Log.LogInfo("[StatusEffectFactory] Creating Creative Mode effect...");
+        //Plugin.Log.LogInfo("[StatusEffectFactory] Creating Creative Mode effect...");
 
         var table = ScriptableObject.CreateInstance<StatusEffectModifierTable>();
         SpriteHelpers.LoadAllSprites();
